@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gesturify — Gesture-Based Doodler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Background overlay for contrast -->
+    <div class="video-container">
+      <!-- Hidden video element specifically for WebRTC feed -->
+      <video id="webcam" autoplay playsinline></video>
+      <!-- The visible canvas mirroring the webcam and containing drawings -->
+      <canvas id="output_canvas"></canvas>
+      <!-- Skeleton guides canvas for wireframing hand (pointer-events: none) -->
+      <canvas id="guides_canvas"></canvas>
+    </div>
+
+    <!-- UI Overlay container -->
+    <div id="ui-layer" class="ui-layer">
+
+      <!-- Loading Splash Screen -->
+      <div id="loading-screen" class="loading-overlay">
+        <div class="loading-content">
+          <h1 class="logo splash-logo">Gesturify</h1>
+          <p class="splash-status">Art engine is starting...</p>
+          <div class="spinner"></div>
+          <p class="splash-author">Made by Aryan-algorithms</p>
+        </div>
+      </div>
+      
+      <!-- Top banner for status -->
+      <div class="status-banner glass">
+        <h1 class="logo">Gesturify</h1>
+        <div class="status-indicator">
+          <span id="ai-status" class="status-dot initializing"></span>
+          <span id="ai-status-text">Waking up AI...</span>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="controls glass">
+        <button id="clear-btn" class="btn">Clear Canvas</button>
+        <div class="color-picker">
+          <button class="color-btn active" style="background-color: #ff3366;" data-color="#ff3366"></button>
+          <button class="color-btn" style="background-color: #00ffcc;" data-color="#00ffcc"></button>
+          <button class="color-btn" style="background-color: #ffee00;" data-color="#ffee00"></button>
+          <button class="color-btn" style="background-color: #9d00ff;" data-color="#9d00ff"></button>
+          <button class="color-btn" style="background-color: #ff6600;" data-color="#ff6600"></button>
+          <button class="color-btn" style="background-color: #0088ff;" data-color="#0088ff"></button>
+          <button class="color-btn" style="background-color: #33ff33;" data-color="#33ff33"></button>
+          <button class="color-btn" style="background-color: #ffffff;" data-color="#ffffff"></button>
+        </div>
+      </div>
+
+      <!-- Onboarding Modal -->
+      <div id="onboarding" class="modal-overlay">
+        <div class="modal glass-heavy">
+          <h2>Draw in the air</h2>
+          <p>This experiment uses your webcam to track your hand securely. No data leaves your device.</p>
+          <div class="gesture-grid">
+            <div class="gesture">
+              <div class="emoji">☝️</div>
+              <div class="desc">
+                <strong>Draw</strong>
+                <span>Point index finger</span>
+              </div>
+            </div>
+            <div class="gesture">
+              <div class="emoji">🖐️</div>
+              <div class="desc">
+                <strong>Erase</strong>
+                <span>Sweep open palm</span>
+              </div>
+            </div>
+            <div class="gesture">
+              <div class="emoji">✊</div>
+              <div class="desc">
+                <strong>Idle</strong>
+                <span>Close fist</span>
+              </div>
+            </div>
+          </div>
+          <button id="start-webcam-btn" class="btn primary-btn">Enable Webcam & Start</button>
+        </div>
+      </div>
+
+    </div>
+    
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
